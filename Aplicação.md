@@ -38,6 +38,7 @@ Exemplo de mensagem para envio de comando de movimentação do foco:
 ```
 
 <br>
+
 ---
 
 # Resposta do servidor e _status_ 
@@ -47,4 +48,49 @@ Ao enviar uma solicitação ao controlador, a resposta contém uma _string_ com 
 O _status_ também é uma _string_, que pode ser convertida para um objeto JSON com informações atualizadas sobre o estado do dispositivo. Abaixo segue uma descrição de cada campo presente na resposta:
 
 - **_absolute_**: Indica se o focalizador está configurado para movimento absoluto [**BOOL**];
-- **_alarm_**:
+- **_alarm_**: Flag de alarme atual [**BOOL**];
+- **_cmd_**: Comando atual ou última ação executada [**STRING**];
+- **_connected_**: Indica se o focalizador está conectado [**BOOL**];
+- **_controller_**: Identifica o _HOST_ (ex.: S4GUI) [**STRING**];
+- **_device_**: Identifica o dispositivo sendo controlado (ex.: Mirror2) [**STRING**];
+- **_error_**: Mensagem de erro ou descrição vazia se não houver erro [**STRING**];
+- **_homing_**: Indica se o focalizador está atualmente em processo de _homing_ [**BOOL**];
+- **_initialized_**: Indica se a rotina INIT foi realizada [**BOOL**];
+- **_isMoving_**: Indica se o motor está em movimento [**BOOL**];
+- **_maxSpeed_**: Velocidade máxima configurada para o focalizador em mícrons/s (arquivo Config) [**INT**];
+- **_maxStep_** Número máximo de passos permitidos (arquivo Config) [**INT**];
+- **_position_**: Posição atual do focalizador em mícrons [**DOUBLE**];
+- **_tempComp_**: Compensação de temperatura (arquivo Config) [**BOOL**];
+- **_tempCompAvailable_**: Indica se a compensação de temperatura está disponível (arquivo Config) [**BOOL**];
+- **_temperature_**: Temperatura do dispositivo (futura implementação) [**DOUBLE**];
+- **_timestamp_**: Data/hora da resposta no formata ISO [**STRING**].
+
+Exemplo de JSON de status de dispositivo:
+
+```
+{
+" absolute ": true ,
+" alarm ": false ,
+"cmd": {
+" clientId ": 1234 ,
+" clientTransactionId ": 9876 ,
+" clientName ": " S4GUI ",
+" action ": " MOVE =10"
+} ,
+" connected ": true ,
+" controller ": ’Focuser160 ’,
+" device ": ’2 ndMirror ’,
+" connected ": true ,
+" error ": ’’,
+" homing ": false ,
+" initialized ": true ,
+" isMoving ": false ,
+" maxSpeed ": 150 ,
+" maxStep ": 1000000 ,
+" position ": 1549 ,
+" tempComp ": false ,
+" tempCompAvailable ": false ,
+" temperatur ": 22 ,
+" timestamp ":’2000 -10 -31 T01 :30:00.00 ’,
+}
+```
