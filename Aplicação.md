@@ -36,3 +36,15 @@ Exemplo de mensagem para envio de comando de movimentação do foco:
 "action": "MOVE=10"
 }
 ```
+
+<br>
+---
+
+# Resposta do servidor e _status_ 
+
+Ao enviar uma solicitação ao controlador, a resposta contém uma _string_ com `ACK` se o comando for aceito e `NAK` caso o comando seja rejeitado. 
+
+O _status_ também é uma _string_, que pode ser convertida para um objeto JSON com informações atualizadas sobre o estado do dispositivo. Abaixo segue uma descrição de cada campo presente na resposta:
+
+- **_absolute_**: Indica se o focalizador está configurado para movimento absoluto [**BOOL**];
+- **_alarm_**:
