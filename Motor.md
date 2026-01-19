@@ -48,7 +48,7 @@ A tabela abaixo mostra as configurações iniciais do motor:
 | DEC                | Desaceleração do motor (msec)                                                | 300    
 <br>
 
-## Memória interna
+# Memória interna
 
 O motor possui úma memória interna com 100 posições para informações `signed 32-bit` que podem ser utilizadas para armazenamento geral.
 
