@@ -1,5 +1,3 @@
-# Config e Log
-
 O arquivo `config.toml` é um arquivo de configuração projetado especificamente para o focalizador do telescópio Perkin-Elmer.
 
 ## Configuração geral [General]
