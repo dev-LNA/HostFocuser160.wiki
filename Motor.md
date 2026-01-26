@@ -8,6 +8,10 @@ A versão mais recente do código é a do arquivo `Focuser PE160 20240127.prg`.
 
 O código foi feito pelo Francisco, e é responsável por realizar toda a operação do motor através de rotinas específicas.
 
+> [!NOTE]
+> Para que o programa do motor seja executado automaticamente quando o motor é resetado é necessário utilizar o programa da fabricante ("SOFT-EXE-DMX-ETH-321") para configurar o bit _Auto Run 0_, localizado em "Setup". 
+
+
 A aplicação python realiza o envio dos comandos para o motor para a realização das rotinas que foram programadas. Além disso, é possível solicitar a leitura da memória interna do motor, na qual estão disponíveis diversas informações úteis para a aplicação.
 
 A tabela abaixo mostra as rotinas implementadas e os respectivos comandos que devem ser enviados para o motor:
